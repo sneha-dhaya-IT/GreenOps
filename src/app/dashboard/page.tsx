@@ -5,6 +5,8 @@ import PredictCard from '@/components/predictcard';
 import { Leaf, Zap, ShieldCheck, Activity } from 'lucide-react'; // Install lucide-react
 import { getLiveGridIntensity } from '@/lib/Grid-Api';
 import EcoAdvisor from '@/components/EcoAdvisor';
+import ReportButton from '@/components/ReportButton';
+import SystemCheck from '@/components/SystemCheck';
 
 export default async function DashboardPage() {
 // 1. Fetch Local DB Logs (Parallel Fetching for performance)
@@ -41,8 +43,6 @@ export default async function DashboardPage() {
               </p>
             </div>
 
-            
-            
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full md:w-auto">
               <FeatureMiniCard icon={<Zap size={18}/>} title="Real-time Tracking" desc="Edge-level latency monitoring." />
               <FeatureMiniCard icon={<Leaf size={18}/>} title="Carbon Conversion" desc="SCI Standard calculations." />
@@ -63,8 +63,28 @@ export default async function DashboardPage() {
                 <EcoAdvisor logs={logs || []} />
             </div>
         </div>
-
       </section>
+   
+<header className="mb-10 flex flex-col md:flex-row justify-between items-end gap-4">
+    
+  <div>
+    <h1 className="text-4xl font-extrabold text-white tracking-tight">GreenOps Dashboard</h1>
+    <p className="text-slate-400 mt-2">Real-time Software Carbon Intensity (SCI) Monitoring</p>
+  </div>
+  
+  
+  <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3">
+    <SystemCheck /> {/* New Alert Button */}
+    </div>
+    {/* The Report Button - Passes the logs data to it */}
+    <ReportButton logs={logs || []} />
+    
+    <div className="bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-full hidden md:block">
+      <span className="text-emerald-400 text-sm font-medium">● System Live</span>
+    </div>
+  </div>
+</header>
 
       <div className="mb-8 p-4 bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl border border-slate-700 flex items-center justify-between">
       <div className="flex items-center gap-4">
@@ -181,3 +201,4 @@ function InfoCard({ title, value, unit, description, color }: any) {
     </div>
   );
 }
+
